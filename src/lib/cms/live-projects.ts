@@ -13,6 +13,8 @@
  * CMS order is preserved.
  */
 
+import { siteKey } from "../site-key";
+
 export interface LiveProject {
   slug: string;
   title: string;
@@ -45,10 +47,6 @@ const httpUrl = (value: unknown): URL | undefined => {
     return undefined;
   }
 };
-
-/** Two URLs are the same site when host (minus `www.`) and path match. */
-const siteKey = (url: URL): string =>
-  `${url.hostname.replace(/^www\./, "")}${url.pathname.replace(/\/+$/, "")}`.toLowerCase();
 
 const stackOf = (product: JsonRecord): string[] => {
   const items = records(product.stackGroups).flatMap((group) =>

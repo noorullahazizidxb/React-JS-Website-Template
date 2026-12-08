@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { cmsContentV3 } from "./__fixtures__/load";
 import { isCopySlug, selectLiveProjects } from "./live-projects";
 
 const row = (slug: string, url: string, extra: Record<string, unknown> = {}) => ({
@@ -64,5 +65,29 @@ describe("selectLiveProjects", () => {
     });
     expect(p.url).toBe("https://a.dev/");
     expect(p.cover).toBeUndefined();
+  });
+
+  it("keeps all 18 unique products of the live v3 payload, in CMS order", () => {
+    const slugs = selectLiveProjects(cmsContentV3).map((p) => p.slug);
+    expect(slugs).toEqual([
+      "marketplace-devminds",
+      "jobs-devminds",
+      "ota-travel-platform",
+      "ota-travel-tours",
+      "budget-manager",
+      "devminds-notes",
+      "devminds-our-works",
+      "talabat-clone",
+      "devminds-main-site",
+      "date-converter",
+      "restaurant-maps",
+      "noor-portfolio",
+      "ai-meta-cleaner",
+      "kinetic-ai",
+      "freelanceos",
+      "viralmatrix",
+      "careerforge",
+      "basic-calculator",
+    ]);
   });
 });

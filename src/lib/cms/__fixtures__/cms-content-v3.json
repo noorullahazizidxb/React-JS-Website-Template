@@ -1,0 +1,262 @@
+{
+  "liveProducts": [
+    {
+      "slug": "marketplace-devminds",
+      "title": "DevMinds Marketplace",
+      "eyebrow": "Live commerce platform",
+      "status": "Live · Maintained",
+      "summary": "A moderated marketplace for buying, selling, and renting products across structured categories, with user-generated listings, administration approval, advanced search, notifications, and community-oriented product discovery.",
+      "cover": "https://zytprgij4qpfqldy.public.blob.vercel-storage.com/uploads/seed/7d305063223e8cab943d6b8e82a3376d.svg",
+      "surfaces": [
+        {
+          "url": "https://marketplace.devminds.net"
+        },
+        {
+          "url": "https://marketplace-api-woad.vercel.app"
+        }
+      ]
+    },
+    {
+      "slug": "jobs-devminds",
+      "title": "DevMinds Jobs & Education Hub",
+      "eyebrow": "Live production platform",
+      "status": "Live · Maintained",
+      "summary": "A multi-sided job, scholarship, and government-contract portal where administrators and verified company accounts can publish opportunities for job seekers, students, and organizations.",
+      "cover": "https://zytprgij4qpfqldy.public.blob.vercel-storage.com/uploads/seed/e2d65e4595076514c2b65a4c0fb4232b.svg",
+      "surfaces": [
+        {
+          "url": "https://jobs.devminds.net"
+        },
+        {
+          "url": "https://jobs-hub-api-green.vercel.app"
+        }
+      ]
+    },
+    {
+      "slug": "ota-travel-platform",
+      "title": "OTA Tickets & Travel Tours Platform",
+      "eyebrow": "Travel technology ecosystem",
+      "status": "Live · Maintained",
+      "summary": "A travel platform ecosystem for flight, hotel, and tour services with provider integrations, separate customer and administration micro frontends, and a host application that composes the product surfaces.",
+      "cover": "https://zytprgij4qpfqldy.public.blob.vercel-storage.com/uploads/seed/cde853bd4b69ca0f66688c13d53f19ed.svg",
+      "surfaces": [
+        {
+          "url": "https://www.otatickets.com"
+        },
+        {
+          "url": "https://ottraveltours.com"
+        }
+      ]
+    },
+    {
+      "slug": "ota-travel-tours",
+      "title": "OTA Travel Tours",
+      "eyebrow": "Live production platform",
+      "status": "Live Maintained",
+      "summary": "A travel platform ecosystem for flight, hotel, and tour services with provider integrations, separate customer and administration micro frontends, and a host application that composes the product surfaces.",
+      "cover": "https://zytprgij4qpfqldy.public.blob.vercel-storage.com/uploads/2026/10/Screenshot%202026-10-12%20111853-JEEOlNaRIyrFWSZPjUSiFlVoibTURb.png",
+      "surfaces": [
+        {
+          "url": "https://www.otatraveltours.com/en"
+        },
+        {
+          "url": "https://otatraveltours.com"
+        }
+      ]
+    },
+    {
+      "slug": "marketplaces",
+      "title": "DevMinds Marketplace copy",
+      "eyebrow": "Live commerce platform",
+      "status": "Live · Maintained",
+      "summary": "A moderated marketplace for buying, selling, and renting products across structured categories, with user-generated listings, administration approval, advanced search, notifications, and community-oriented product discovery.",
+      "cover": "https://zytprgij4qpfqldy.public.blob.vercel-storage.com/uploads/seed/693ee437cbe6d33d0bb4ad33f588f083.webp",
+      "surfaces": [
+        {
+          "url": "https://marketplace.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "marketplaces-copy",
+      "title": "DevMinds Marketplace copy copy",
+      "eyebrow": "Live commerce platform",
+      "status": "Live · Maintained",
+      "summary": "A moderated marketplace for buying, selling, and renting products across structured categories, with user-generated listings, administration approval, advanced search, notifications, and community-oriented product discovery.",
+      "cover": "https://zytprgij4qpfqldy.public.blob.vercel-storage.com/uploads/seed/693ee437cbe6d33d0bb4ad33f588f083.webp",
+      "surfaces": [
+        {
+          "url": "https://marketplace.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "budget-manager",
+      "title": "Budget Manager",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "A budget planning app to plan, allocate and track a budget across categories, deployed on DevMinds.",
+      "surfaces": [
+        {
+          "url": "https://budget-manager.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "devminds-notes",
+      "title": "DevMinds Notes",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "A modern note-writing workspace built with React, Vite and Prisma, deployed on Vercel.",
+      "surfaces": [
+        {
+          "url": "https://notes.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "devminds-our-works",
+      "title": "DevMinds — Our Works",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "The DevMinds portfolio of work: web platforms, mobile apps and brand experiences, built with React and Vite.",
+      "surfaces": [
+        {
+          "url": "https://ourworks.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "talabat-clone",
+      "title": "Talabat UI Clone",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "A Talabat-style food-delivery UI clone built with Next.js: discovery, menus and cart journeys.",
+      "surfaces": [
+        {
+          "url": "https://talabatclone.vercel.app"
+        }
+      ]
+    },
+    {
+      "slug": "devminds-main-site",
+      "title": "DevMinds — Portfolio & CMS",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "The DevMinds main site: three Next.js portfolio editions served through a Next.js + Prisma CMS with a public content API.",
+      "surfaces": [
+        {
+          "url": "https://devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "date-converter",
+      "title": "DevMinds Date Converter",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "Convert dates between the Gregorian, Solar Hijri (Afghan and Iranian Jalali), Islamic Hijri and Chinese lunar calendars, see today in every calendar and count the days between two dates.",
+      "surfaces": [
+        {
+          "url": "https://date-converter.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "restaurant-maps",
+      "title": "Restaurant Maps",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "Discover restaurants, menus and services near you, with reviews and Google Maps directions.",
+      "surfaces": [
+        {
+          "url": "https://resturant-maps.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "noor-portfolio",
+      "title": "Noor — Senior Software Engineer Portfolio",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "Senior software engineer and system architect portfolio with an interactive 3D hero, case studies, bilingual English/Dari content and motion design.",
+      "surfaces": [
+        {
+          "url": "https://noor.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "ai-meta-cleaner",
+      "title": "AI Meta Cleaner",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "A 100% client-side AI metadata inspector and remover: inspect and strip EXIF, XMP, IPTC DigitalSourceType, C2PA Content Credentials and Stable Diffusion/ComfyUI prompts without uploading a single byte.",
+      "surfaces": [
+        {
+          "url": "https://ai-meta-cleaner.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "kinetic-ai",
+      "title": "KineticAI — Intelligent Fitness Coach",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "AI workout split generator, multimodal meal scans and a real-time biomechanics form coach.",
+      "surfaces": [
+        {
+          "url": "https://kinetic.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "freelanceos",
+      "title": "FreelanceOS — Workspace & Scope Copilot",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "AI contract generator, mobile receipt OCR and an autonomous scope-creep shield for freelancers.",
+      "surfaces": [
+        {
+          "url": "https://freelanceos.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "viralmatrix",
+      "title": "ViralMatrix AI — Video Repurposer",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "Convert long-form videos into viral hooks, threads and 9:16 reframed vertical shorts.",
+      "surfaces": [
+        {
+          "url": "https://viralmatrix.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "careerforge",
+      "title": "CareerForge AI — Resume Builder & Job Copilot",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "Executive resume builder with AI-powered ATS keyword optimization and an autonomous job application copilot.",
+      "surfaces": [
+        {
+          "url": "https://careerforge.devminds.net"
+        }
+      ]
+    },
+    {
+      "slug": "basic-calculator",
+      "title": "Basic Calculator",
+      "eyebrow": "Live on Vercel",
+      "status": "Live",
+      "summary": "A fast, accessible basic calculator with light and dark themes.",
+      "surfaces": [
+        {
+          "url": "https://calc-seven-rho.vercel.app"
+        }
+      ]
+    }
+  ]
+}
