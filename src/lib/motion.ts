@@ -45,11 +45,10 @@ export const drawX: Variants = {
   show: { scaleX: 1, transition: { duration: duration.draw, ease: ease.inOut } },
 };
 
-/** Swaps between mutually exclusive states (loading / error / content). Exit is faster than enter. */
+/** Fades in whichever of several mutually exclusive states (loading / error / content) replaced the last one. */
 export const crossfade: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: duration.base, ease: ease.out } },
-  exit: { opacity: 0, transition: { duration: duration.fast, ease: ease.inOut } },
 };
 
 /** Dropdown panels (mobile navigation) and their items. */

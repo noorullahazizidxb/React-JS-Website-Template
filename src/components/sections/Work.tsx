@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, CloudOff, Globe, RefreshCw } from "lucide-react";
 import type { LiveProject } from "@/lib/cms/live-projects";
 import { useLiveProjects, type LiveProjectsState } from "@/hooks/useLiveProjects";
@@ -10,66 +10,13 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
 import { Section, SectionHeading } from "../motion";
+import { ProjectCover } from "../ProjectCover";
 
 const MAX_TAGS = 4;
 const SKELETON_COUNT = 6;
 /** Desktop column count; the lead card is featured when that completes the last row. */
 const COLUMNS = 3;
 const GRID = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7";
-
-/** Stable hue per project so cards without a cover still look distinct. */
-const hueOf = (slug: string) => [...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
-
-function Placeholder({ project }: { project: LiveProject }) {
-  const hue = hueOf(project.slug);
-  return (
-    <div
-      aria-hidden
-      className="absolute inset-0"
-      style={{ background: `linear-gradient(135deg, hsl(${hue} 45% 22%), hsl(${(hue + 40) % 360} 40% 12%))` }}
-    >
-      <div className="grain absolute inset-0 opacity-40" />
-      <div className="absolute left-[10%] top-[14%] h-[72%] w-[80%] rounded-lg border border-white/15 bg-white/[0.07] shadow-2xl backdrop-blur transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-[1.03] motion-reduce:transition-none">
-        <div className="flex gap-1.5 border-b border-white/10 p-2.5">
-          <span className="h-2 w-2 rounded-full bg-white/30" /><span className="h-2 w-2 rounded-full bg-white/20" /><span className="h-2 w-2 rounded-full bg-white/10" />
-        </div>
-        <div className="space-y-2 p-4">
-          <p className="truncate text-sm font-semibold text-white/85">{project.title}</p>
-          <div className="h-2 w-3/4 rounded bg-white/15" />
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            <div className="h-10 rounded" style={{ background: `hsl(${hue} 60% 60% / .55)` }} />
-            <div className="h-10 rounded bg-white/10" /><div className="h-10 rounded bg-white/10" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Cover({ project }: { project: LiveProject }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div className="relative aspect-[16/10] shrink-0 overflow-hidden border-b bg-muted">
-      {project.cover && !failed ? (
-        <img
-          src={project.cover}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={800}
-          height={500}
-          onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-        />
-      ) : (
-        <Placeholder project={project} />
-      )}
-      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live
-      </span>
-    </div>
-  );
-}
 
 function ProjectCard({ project, featured, step }: { project: LiveProject; featured: boolean; step: number }) {
   const reduce = useReducedMotion();
@@ -92,7 +39,7 @@ function ProjectCard({ project, featured, step }: { project: LiveProject; featur
         whileTap={cardTap}
         className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
-        <Cover project={project} />
+        <ProjectCover project={project} />
         <div className={cn("flex flex-1 flex-col p-5", featured && "sm:px-7")}>
           <p className="text-xs font-medium text-brand">{project.eyebrow || project.status}</p>
           <div className="mt-2 flex items-start justify-between gap-3">
@@ -121,7 +68,7 @@ function ProjectCard({ project, featured, step }: { project: LiveProject; featur
   );
 }
 
-function ProjectGrid({ projects }: { projects: LiveProject[] }) {
+export function ProjectGrid({ projects }: { projects: LiveProject[] }) {
   const featureLead = shouldFeatureLead(projects.length, COLUMNS);
   return (
     <ul className={GRID}>
@@ -192,14 +139,18 @@ function WorkContent({ state, retry }: { state: LiveProjectsState; retry: () => 
 
 export function Work() {
   const { state, retry } = useLiveProjects();
+  const [firstStatus] = useState(state.status);
   return (
     <Section id="work" busy={state.status === "loading"}>
       <SectionHeading id="work" eyebrow="Our Works" title={<>Live projects, <em className="text-brand">made with care</em></>} intro="Platforms, apps and products we've designed, engineered and shipped — live today." />
-      <AnimatePresence mode="wait" initial={false}>
-        <m.div key={state.status} variants={crossfade} initial="hidden" animate="show" exit="exit">
-          <WorkContent state={state} retry={retry} />
-        </m.div>
-      </AnimatePresence>
+      {/*
+        Enter-only fade keyed by status. An exit animation (AnimatePresence mode="wait") could stall
+        when the CMS answered before the lazy motion features loaded, leaving skeletons on screen
+        after the projects had arrived. The status shown first renders without a fade.
+      */}
+      <m.div key={state.status} variants={crossfade} initial={state.status === firstStatus ? false : "hidden"} animate="show">
+        <WorkContent state={state} retry={retry} />
+      </m.div>
     </Section>
   );
 }

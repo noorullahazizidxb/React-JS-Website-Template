@@ -3,75 +3,85 @@ import "./devminds-products.css";
 import type { CSSProperties } from "react";
 import { m } from "framer-motion";
 import { fadeUp, stagger, viewportOnce } from "@/lib/motion";
-import { DEVMINDS_PRODUCTS, LOGO_HEIGHT, desktopSpan, hasWideLogo, productLogoSrc, type DevmindsProduct, type LogoVariant, type ProductSlug } from "@/lib/devminds-products";
+import {
+  DESKTOP_GRID_COLUMNS,
+  DESKTOP_GRID_ROWS,
+  DEVMINDS_PRODUCTS,
+  ICON_HEIGHT,
+  productIconSrc,
+  type DevmindsProduct,
+  type IconVariant,
+  type ProductSlug,
+} from "@/lib/devminds-products";
 
 interface DevmindsProductsProps {
-  /** The product this app is; highlighted as "You are here". */
+  /** The product this app is; its tile is marked as the current page. */
   current: ProductSlug;
 }
 
-function Logo({ product, variant, className }: { product: DevmindsProduct; variant: LogoVariant; className: string }) {
-  const decorative = variant.startsWith("icon");
+const ICON_VARIANTS: readonly IconVariant[] = ["light", "dark"];
+
+/** Grid shape comes from the data module so CSS and tests can't drift apart. */
+type GridStyle = CSSProperties & { "--dmp-columns": number; "--dmp-rows": number };
+const gridStyle: GridStyle = { "--dmp-columns": DESKTOP_GRID_COLUMNS, "--dmp-rows": DESKTOP_GRID_ROWS };
+
+const gridStagger = stagger(0.03);
+
+/** Both theme variants are rendered; CSS shows one per `.dark`, so switching theme never flashes or refetches. */
+function ProductIcon({ product }: { product: DevmindsProduct }) {
   return (
-    <img
-      className={`dmp-img ${className}`}
-      src={productLogoSrc(product.slug, variant)}
-      alt={decorative ? "" : product.name}
-      width={product.logoWidths[variant]}
-      height={LOGO_HEIGHT}
-      loading="lazy"
-      decoding="async"
-    />
+    <span className="dmp-icon" aria-hidden>
+      {ICON_VARIANTS.map((variant) => (
+        <img
+          key={variant}
+          className={`dmp-img dmp-img--${variant}`}
+          src={productIconSrc(product.slug, variant)}
+          alt=""
+          width={product.iconWidths[variant]}
+          height={ICON_HEIGHT}
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
+    </span>
   );
 }
 
-function CardBody({ product, isCurrent }: { product: DevmindsProduct; isCurrent: boolean }) {
-  return (
+function ProductTile({ product, isCurrent }: { product: DevmindsProduct; isCurrent: boolean }) {
+  const content = (
     <>
-      <span className="dmp-logo">
-        <Logo product={product} variant="light" className="dmp-light" />
-        <Logo product={product} variant="dark" className="dmp-dark" />
-      </span>
-      <span className="dmp-compact">
-        <Logo product={product} variant="icon-light" className="dmp-light" />
-        <Logo product={product} variant="icon-dark" className="dmp-dark" />
-        <span className="dmp-name">{product.name}</span>
-      </span>
+      <ProductIcon product={product} />
+      <span className="dmp-name">{product.name}</span>
       <span className="dmp-desc">{product.descriptor}</span>
-      {isCurrent && <span className="dmp-badge">You are here</span>}
     </>
   );
+  // The current app stays in the list (stable two-row layout) but reloads in place instead of opening a new tab.
+  return isCurrent ? (
+    <a className="dmp-tile" href={product.url} aria-current="page">
+      {content}
+    </a>
+  ) : (
+    <a className="dmp-tile" href={product.url} target="_blank" rel="noopener">
+      {content}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
 }
 
-type SpanStyle = CSSProperties & { "--dmp-span": number };
-
-const spanStyle = (product: DevmindsProduct): SpanStyle => ({ "--dmp-span": desktopSpan(product) });
-
-const gridStagger = stagger(0.05);
-
-/** "More from DevMinds" footer section listing every DevMinds product (two rows on desktop). */
+/**
+ * "More from DevMinds": every DevMinds app in exactly two rows — an even grid on
+ * desktop, a two-row horizontal scroller below 1024px.
+ */
 export function DevmindsProducts({ current }: DevmindsProductsProps) {
   return (
     <nav className="dmp" aria-labelledby="dmp-title">
       <h2 id="dmp-title" className="dmp-title">More from DevMinds</h2>
-      <m.ul className="dmp-grid" variants={gridStagger} initial="hidden" whileInView="show" viewport={viewportOnce}>
-        {DEVMINDS_PRODUCTS.map((product) => {
-          const isCurrent = product.slug === current;
-          const label = `${product.name}: ${product.descriptor}`;
-          return (
-            <m.li key={product.slug} className={hasWideLogo(product) ? "dmp-item dmp-item--wide" : "dmp-item"} style={spanStyle(product)} variants={fadeUp}>
-              {isCurrent ? (
-                <div className="dmp-card" aria-current="page">
-                  <CardBody product={product} isCurrent />
-                </div>
-              ) : (
-                <a className="dmp-card" href={product.url} target="_blank" rel="noopener" aria-label={`${label} (opens in new tab)`}>
-                  <CardBody product={product} isCurrent={false} />
-                </a>
-              )}
-            </m.li>
-          );
-        })}
+      <m.ul className="dmp-grid" style={gridStyle} variants={gridStagger} initial="hidden" whileInView="show" viewport={viewportOnce}>
+        {DEVMINDS_PRODUCTS.map((product) => (
+          <m.li key={product.slug} className="dmp-item" variants={fadeUp}>
+            <ProductTile product={product} isCurrent={product.slug === current} />
+          </m.li>
+        ))}
       </m.ul>
     </nav>
   );
